@@ -3,6 +3,19 @@ plugins {
 	id 'maven-publish'
 }
 
+def targetMc = (findProperty('mcVersion') ?: '26.3').toString()
+def mcKey = targetMc.replace('.', '_')
+def mcVersionProp = findProperty("mc_${mcKey}_minecraft")
+if (mcVersionProp == null) {
+	throw new GradleException("Unsupported mcVersion '${targetMc}'. Supported: 26.3, 26.4")
+}
+ext.minecraft_version = mcVersionProp.toString()
+ext.fabric_api_version = property("mc_${mcKey}_fabric_api").toString()
+ext.modmenu_version = property("mc_${mcKey}_modmenu").toString()
+ext.minecraft_dep = property("mc_${mcKey}_dep").toString()
+ext.mc_src_dir = "src/mc${mcKey}"
+version = "${property('mod_version')}+mc${ext.minecraft_version}"
+
 repositories {
 	mavenCentral()
 	maven {
@@ -42,24 +55,37 @@ loom {
 	}
 }
 
+sourceSets {
+	main {
+		java.srcDir("${mc_src_dir}/main/java")
+	}
+	client {
+		java.srcDir("${mc_src_dir}/client/java")
+	}
+}
+
 dependencies {
-	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	minecraft "com.mojang:minecraft:${project.ext.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
 	// Fabric API and Mod Menu are optional at runtime; compileOnly lets us integrate cleanly without requiring them.
-	compileOnly "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-	clientCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+	compileOnly "net.fabricmc.fabric-api:fabric-api:${project.ext.fabric_api_version}"
+	clientCompileOnly "com.terraformersmc:modmenu:${project.ext.modmenu_version}"
 
 	testImplementation "org.junit.jupiter:junit-jupiter:${project.junit_version}"
 	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
 }
 
 processResources {
-	def version = project.version
-	inputs.property "version", version
+	def modVer = project.version
+	def mcVer = project.ext.minecraft_version
+	def mcDep = project.ext.minecraft_dep
+	inputs.property "version", modVer
+	inputs.property "minecraft_version", mcVer
+	inputs.property "minecraft_dep", mcDep
 
 	filesMatching("fabric.mod.json") {
-		expand "version": version
+		expand "version": modVer, "minecraft_version": mcVer, "minecraft_dep": mcDep
 	}
 }
 

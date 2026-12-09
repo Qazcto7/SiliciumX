@@ -54,6 +54,9 @@ public final class SiliciumXConfig {
 	public volatile double itemGlintMaxDistance = 24.0;
 	public volatile double itemFrameItemMaxDistance = 40.0;
 	public volatile boolean simplifyDistantItemStacks = true;
+	public volatile int entityLightCacheTtlTicks = 2;
+	public volatile double distantEntityLodDistance = 36.0;
+	public volatile boolean skipMenuBackgroundBlur = true;
 	public volatile boolean cullWeatherBehindCamera = true;
 	public volatile int occlusionMaxRaySteps = 48;
 	public volatile int occlusionCacheFrames = 3;
@@ -78,6 +81,7 @@ public final class SiliciumXConfig {
 	private volatile double cosmeticLayerMaxDistanceSq = 40.0 * 40.0;
 	private volatile double itemGlintMaxDistanceSq = 24.0 * 24.0;
 	private volatile double itemFrameItemMaxDistanceSq = 40.0 * 40.0;
+	private volatile double distantEntityLodDistanceSq = 36.0 * 36.0;
 
 	public static Map<String, SiliciumXModule.Mode> createDefaultModulesMap() {
 		Map<String, SiliciumXModule.Mode> map = new LinkedHashMap<>();
@@ -197,6 +201,9 @@ public final class SiliciumXConfig {
 		current.itemGlintMaxDistance = fresh.itemGlintMaxDistance;
 		current.itemFrameItemMaxDistance = fresh.itemFrameItemMaxDistance;
 		current.simplifyDistantItemStacks = fresh.simplifyDistantItemStacks;
+		current.entityLightCacheTtlTicks = fresh.entityLightCacheTtlTicks;
+		current.distantEntityLodDistance = fresh.distantEntityLodDistance;
+		current.skipMenuBackgroundBlur = fresh.skipMenuBackgroundBlur;
 		current.cullWeatherBehindCamera = fresh.cullWeatherBehindCamera;
 		current.occlusionMaxRaySteps = fresh.occlusionMaxRaySteps;
 		current.occlusionCacheFrames = fresh.occlusionCacheFrames;
@@ -231,6 +238,9 @@ public final class SiliciumXConfig {
 		copy.itemGlintMaxDistance = this.itemGlintMaxDistance;
 		copy.itemFrameItemMaxDistance = this.itemFrameItemMaxDistance;
 		copy.simplifyDistantItemStacks = this.simplifyDistantItemStacks;
+		copy.entityLightCacheTtlTicks = this.entityLightCacheTtlTicks;
+		copy.distantEntityLodDistance = this.distantEntityLodDistance;
+		copy.skipMenuBackgroundBlur = this.skipMenuBackgroundBlur;
 		copy.cullWeatherBehindCamera = this.cullWeatherBehindCamera;
 		copy.occlusionMaxRaySteps = this.occlusionMaxRaySteps;
 		copy.occlusionCacheFrames = this.occlusionCacheFrames;
@@ -267,6 +277,9 @@ public final class SiliciumXConfig {
 		live.itemGlintMaxDistance = draft.itemGlintMaxDistance;
 		live.itemFrameItemMaxDistance = draft.itemFrameItemMaxDistance;
 		live.simplifyDistantItemStacks = draft.simplifyDistantItemStacks;
+		live.entityLightCacheTtlTicks = draft.entityLightCacheTtlTicks;
+		live.distantEntityLodDistance = draft.distantEntityLodDistance;
+		live.skipMenuBackgroundBlur = draft.skipMenuBackgroundBlur;
 		live.cullWeatherBehindCamera = draft.cullWeatherBehindCamera;
 		live.occlusionMaxRaySteps = draft.occlusionMaxRaySteps;
 		live.occlusionCacheFrames = draft.occlusionCacheFrames;
@@ -362,6 +375,9 @@ public final class SiliciumXConfig {
 		this.itemGlintMaxDistance = getDouble(tuning, "itemGlintMaxDistance", this.itemGlintMaxDistance);
 		this.itemFrameItemMaxDistance = getDouble(tuning, "itemFrameItemMaxDistance", this.itemFrameItemMaxDistance);
 		this.simplifyDistantItemStacks = getBool(tuning, "simplifyDistantItemStacks", this.simplifyDistantItemStacks);
+		this.entityLightCacheTtlTicks = getInt(tuning, "entityLightCacheTtlTicks", this.entityLightCacheTtlTicks);
+		this.distantEntityLodDistance = getDouble(tuning, "distantEntityLodDistance", this.distantEntityLodDistance);
+		this.skipMenuBackgroundBlur = getBool(tuning, "skipMenuBackgroundBlur", this.skipMenuBackgroundBlur);
 		this.cullWeatherBehindCamera = getBool(tuning, "cullWeatherBehindCamera", this.cullWeatherBehindCamera);
 		this.occlusionMaxRaySteps = getInt(tuning, "occlusionMaxRaySteps", this.occlusionMaxRaySteps);
 		this.occlusionCacheFrames = getInt(tuning, "occlusionCacheFrames", this.occlusionCacheFrames);
@@ -381,6 +397,9 @@ public final class SiliciumXConfig {
 			|| !tuning.has("itemGlintMaxDistance")
 			|| !tuning.has("itemFrameItemMaxDistance")
 			|| !tuning.has("simplifyDistantItemStacks")
+			|| !tuning.has("entityLightCacheTtlTicks")
+			|| !tuning.has("distantEntityLodDistance")
+			|| !tuning.has("skipMenuBackgroundBlur")
 			|| !tuning.has("hudCacheUpdateIntervalMs")
 			|| !tuning.has("cullWeatherBehindCamera")
 			|| !tuning.has("maxIdenticalSoundsPerTick")
@@ -416,6 +435,9 @@ public final class SiliciumXConfig {
 		tuning.addProperty("itemGlintMaxDistance", this.itemGlintMaxDistance);
 		tuning.addProperty("itemFrameItemMaxDistance", this.itemFrameItemMaxDistance);
 		tuning.addProperty("simplifyDistantItemStacks", this.simplifyDistantItemStacks);
+		tuning.addProperty("entityLightCacheTtlTicks", this.entityLightCacheTtlTicks);
+		tuning.addProperty("distantEntityLodDistance", this.distantEntityLodDistance);
+		tuning.addProperty("skipMenuBackgroundBlur", this.skipMenuBackgroundBlur);
 		tuning.addProperty("cullWeatherBehindCamera", this.cullWeatherBehindCamera);
 		tuning.addProperty("occlusionMaxRaySteps", this.occlusionMaxRaySteps);
 		tuning.addProperty("occlusionCacheFrames", this.occlusionCacheFrames);
@@ -441,6 +463,8 @@ public final class SiliciumXConfig {
 		this.cosmeticLayerMaxDistance = clamp(this.cosmeticLayerMaxDistance, 12.0, 128.0);
 		this.itemGlintMaxDistance = clamp(this.itemGlintMaxDistance, 6.0, 128.0);
 		this.itemFrameItemMaxDistance = clamp(this.itemFrameItemMaxDistance, 12.0, 128.0);
+		this.entityLightCacheTtlTicks = Math.max(0, Math.min(10, this.entityLightCacheTtlTicks));
+		this.distantEntityLodDistance = clamp(this.distantEntityLodDistance, 12.0, 128.0);
 		this.occlusionMaxRaySteps = Math.max(8, Math.min(128, this.occlusionMaxRaySteps));
 		this.occlusionCacheFrames = Math.max(1, Math.min(10, this.occlusionCacheFrames));
 		this.lightmapEpsilon = (float) clamp(this.lightmapEpsilon, 0.0, 0.01);
@@ -461,6 +485,7 @@ public final class SiliciumXConfig {
 		this.cosmeticLayerMaxDistanceSq = this.cosmeticLayerMaxDistance * this.cosmeticLayerMaxDistance;
 		this.itemGlintMaxDistanceSq = this.itemGlintMaxDistance * this.itemGlintMaxDistance;
 		this.itemFrameItemMaxDistanceSq = this.itemFrameItemMaxDistance * this.itemFrameItemMaxDistance;
+		this.distantEntityLodDistanceSq = this.distantEntityLodDistance * this.distantEntityLodDistance;
 	}
 
 	public SiliciumXModule.Mode moduleMode(SiliciumXModule module) {
@@ -514,6 +539,10 @@ public final class SiliciumXConfig {
 
 	public double itemFrameItemMaxDistanceSq() {
 		return this.itemFrameItemMaxDistanceSq;
+	}
+
+	public double distantEntityLodDistanceSq() {
+		return this.distantEntityLodDistanceSq;
 	}
 
 	private static boolean getBool(JsonObject obj, String key, boolean fallback) {

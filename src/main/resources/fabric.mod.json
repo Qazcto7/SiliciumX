@@ -3,7 +3,7 @@
 	"id": "siliciumx",
 	"version": "${version}",
 	"name": "SiliciumX",
-	"description": "Universal, vanilla-faithful CPU, GPU, and memory performance mod for Fabric 26.3. Sodium-friendly with automatic companion-mod conflict avoidance.",
+	"description": "Universal, vanilla-faithful CPU, GPU, and memory performance mod for Fabric ${minecraft_version}. Sodium-friendly with automatic companion-mod conflict avoidance.",
 	"authors": [
 		"Qazcto7"
 	],
@@ -35,7 +35,7 @@
 	],
 	"depends": {
 		"fabricloader": ">=0.19.5",
-		"minecraft": "~26.3",
+		"minecraft": "${minecraft_dep}",
 		"java": ">=25"
 	},
 	"suggests": {

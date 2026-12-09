@@ -14,6 +14,8 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
 
 import java.util.List;
 import java.util.Locale;
@@ -36,7 +38,7 @@ public final class SiliciumXCommand {
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(
 			Commands.literal("siliciumx")
-				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
 				.executes(ctx -> executeStatus(serverOut(ctx.getSource()), false))
 				.then(Commands.literal("status")
 					.executes(ctx -> executeStatus(serverOut(ctx.getSource()), false)))

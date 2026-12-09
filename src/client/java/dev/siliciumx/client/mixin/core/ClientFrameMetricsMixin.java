@@ -83,6 +83,7 @@ public abstract class ClientFrameMetricsMixin {
 		}
 		SiliciumXClientState.clearCameraPosition();
 		SiliciumXClientState.bumpScoreboardEpoch();
+		SiliciumXClientState.clearEntityLightCache();
 	}
 
 	@Inject(method = "close()V", at = @At("HEAD"))

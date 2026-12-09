@@ -1,11 +1,14 @@
 package dev.siliciumx.client;
 
+import dev.siliciumx.client.cull.EntityLightCache;
+
 /**
  * Shared render-thread client state: monotonic frame counter for short-TTL culling caches,
  * cached camera coordinates for zero-overhead particle spawn/physics distance checks, and
  * font reload epoch for automatic text-width cache invalidation.
  */
 public final class SiliciumXClientState {
+	private static final EntityLightCache ENTITY_LIGHT_CACHE = new EntityLightCache(1024);
 	private static long frameCounter;
 	private static volatile int fontEpoch;
 	private static volatile long scoreboardEpoch;
@@ -66,5 +69,13 @@ public final class SiliciumXClientState {
 
 	public static void bumpScoreboardEpoch() {
 		scoreboardEpoch++;
+	}
+
+	public static EntityLightCache entityLightCache() {
+		return ENTITY_LIGHT_CACHE;
+	}
+
+	public static void clearEntityLightCache() {
+		ENTITY_LIGHT_CACHE.clear();
 	}
 }

@@ -193,6 +193,8 @@ public abstract class DebugScreenOverlayMixin {
 			+ SiliciumXMetrics.get(SiliciumXMetrics.Counter.ITEM_GLINTS_CULLED)
 			+ SiliciumXMetrics.get(SiliciumXMetrics.Counter.ITEM_STACKS_SIMPLIFIED)
 			+ SiliciumXMetrics.get(SiliciumXMetrics.Counter.ITEM_FRAME_ITEMS_CULLED)
+			+ SiliciumXMetrics.get(SiliciumXMetrics.Counter.DISTANT_ENTITY_LOD_SAVED)
+			+ SiliciumXMetrics.get(SiliciumXMetrics.Counter.MENU_BLUR_PASSES_SKIPPED)
 			+ SiliciumXMetrics.get(SiliciumXMetrics.Counter.WEATHER_COLUMNS_SKIPPED)
 			+ SiliciumXMetrics.get(SiliciumXMetrics.Counter.SOUNDS_CULLED);
 		long lmSkipped = SiliciumXMetrics.get(SiliciumXMetrics.Counter.LIGHTMAP_PASSES_SKIPPED);

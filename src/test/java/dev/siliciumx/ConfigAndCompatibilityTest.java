@@ -59,6 +59,8 @@ class ConfigAndCompatibilityTest {
 		assertFalse(compat.isModuleActive(SiliciumXModule.CPU_CHUNK_LOOKUP_CACHE));
 		assertFalse(compat.isModuleActive(SiliciumXModule.MEMORY_BLOCKSTATE_CACHE_DEDUP));
 		assertEquals("ferritecore", compat.resolution(SiliciumXModule.MEMORY_BLOCKSTATE_CACHE_DEDUP).yieldedToMod());
+		assertFalse(compat.isModuleActive(SiliciumXModule.MEMORY_STATE_NEIGHBOR_DEDUP));
+		assertEquals("ferritecore", compat.resolution(SiliciumXModule.MEMORY_STATE_NEIGHBOR_DEDUP).yieldedToMod());
 		assertFalse(compat.isModuleActive(SiliciumXModule.GPU_BLOCK_ENTITY_OCCLUSION_CULLING));
 		assertEquals("betterblockentities", compat.resolution(SiliciumXModule.GPU_BLOCK_ENTITY_OCCLUSION_CULLING).yieldedToMod());
 		assertFalse(compat.isModuleActive(SiliciumXModule.GPU_SIGN_AND_SHADOW_CULLING));
@@ -82,6 +84,9 @@ class ConfigAndCompatibilityTest {
 		assertTrue(compat.isModuleActive(SiliciumXModule.GPU_ENTITY_OCCLUSION_CULLING));
 		assertTrue(compat.isModuleActive(SiliciumXModule.GPU_NAMETAG_AND_LAYER_CULLING));
 		assertTrue(compat.isModuleActive(SiliciumXModule.GPU_ITEM_GLINT_AND_LOD_CULLING));
+		assertTrue(compat.isModuleActive(SiliciumXModule.GPU_ENTITY_LIGHT_CACHE));
+		assertTrue(compat.isModuleActive(SiliciumXModule.GPU_DISTANT_ENTITY_ANIMATION_LOD));
+		assertTrue(compat.isModuleActive(SiliciumXModule.GPU_MENU_BLUR_OPT));
 		assertTrue(compat.isModuleActive(SiliciumXModule.GPU_WEATHER_CULLING));
 		assertTrue(compat.isModuleActive(SiliciumXModule.GPU_HUD_DEBUG_CACHE));
 		assertTrue(compat.isModuleActive(SiliciumXModule.GPU_HUD_SCOREBOARD_TAB_CACHE));
@@ -91,7 +96,7 @@ class ConfigAndCompatibilityTest {
 		assertTrue(compat.isModuleActive(SiliciumXModule.CLIENT_SOUND_ENGINE_OPT));
 		assertTrue(compat.isModuleActive(SiliciumXModule.CLIENT_ASYNC_OCCLUSION_WORKER));
 		assertTrue(compat.isModuleActive(SiliciumXModule.DIAGNOSTICS_TELEMETRY));
-		assertEquals(22, compat.countActive());
+		assertEquals(25, compat.countActive());
 
 		// Sound engine optimization cleanly yields to Sound Physics Remastered
 		ModCompatibility soundCompat = new ModCompatibility(config, "sound_physics_remastered"::equals);
@@ -117,6 +122,12 @@ class ConfigAndCompatibilityTest {
 		ModCompatibility exordiumCompat = new ModCompatibility(config, "exordium"::equals);
 		assertFalse(exordiumCompat.isModuleActive(SiliciumXModule.GPU_HUD_SCOREBOARD_TAB_CACHE));
 		assertEquals("exordium", exordiumCompat.resolution(SiliciumXModule.GPU_HUD_SCOREBOARD_TAB_CACHE).yieldedToMod());
+		assertFalse(exordiumCompat.isModuleActive(SiliciumXModule.GPU_MENU_BLUR_OPT));
+		assertEquals("exordium", exordiumCompat.resolution(SiliciumXModule.GPU_MENU_BLUR_OPT).yieldedToMod());
+
+		ModCompatibility dynLightCompat = new ModCompatibility(config, "lambdynlights"::equals);
+		assertFalse(dynLightCompat.isModuleActive(SiliciumXModule.GPU_ENTITY_LIGHT_CACHE));
+		assertEquals("lambdynlights", dynLightCompat.resolution(SiliciumXModule.GPU_ENTITY_LIGHT_CACHE).yieldedToMod());
 
 		ModCompatibility irisCompat = new ModCompatibility(config, "iris"::equals);
 		assertFalse(irisCompat.isModuleActive(SiliciumXModule.GPU_WEATHER_CULLING));
@@ -127,6 +138,12 @@ class ConfigAndCompatibilityTest {
 		assertEquals("iris", irisCompat.resolution(SiliciumXModule.GPU_NAMETAG_AND_LAYER_CULLING).yieldedToMod());
 		assertFalse(irisCompat.isModuleActive(SiliciumXModule.GPU_ITEM_GLINT_AND_LOD_CULLING));
 		assertEquals("iris", irisCompat.resolution(SiliciumXModule.GPU_ITEM_GLINT_AND_LOD_CULLING).yieldedToMod());
+		assertFalse(irisCompat.isModuleActive(SiliciumXModule.GPU_ENTITY_LIGHT_CACHE));
+		assertEquals("iris", irisCompat.resolution(SiliciumXModule.GPU_ENTITY_LIGHT_CACHE).yieldedToMod());
+		assertFalse(irisCompat.isModuleActive(SiliciumXModule.GPU_DISTANT_ENTITY_ANIMATION_LOD));
+		assertEquals("iris", irisCompat.resolution(SiliciumXModule.GPU_DISTANT_ENTITY_ANIMATION_LOD).yieldedToMod());
+		assertFalse(irisCompat.isModuleActive(SiliciumXModule.GPU_MENU_BLUR_OPT));
+		assertEquals("iris", irisCompat.resolution(SiliciumXModule.GPU_MENU_BLUR_OPT).yieldedToMod());
 	}
 
 	@Test
@@ -253,6 +270,8 @@ class ConfigAndCompatibilityTest {
 		cfg.cosmeticLayerMaxDistance = 500.0;
 		cfg.itemGlintMaxDistance = Double.NaN;
 		cfg.itemFrameItemMaxDistance = 2.0;
+		cfg.entityLightCacheTtlTicks = 99;
+		cfg.distantEntityLodDistance = 2.0;
 		cfg.hudCacheUpdateIntervalMs = 9999;
 		cfg.maxIdenticalSoundsPerTick = -5;
 		cfg.lightmapEpsilon = Float.NaN;
@@ -266,6 +285,8 @@ class ConfigAndCompatibilityTest {
 		assertEquals(128.0, cfg.cosmeticLayerMaxDistance);
 		assertEquals(6.0, cfg.itemGlintMaxDistance);
 		assertEquals(12.0, cfg.itemFrameItemMaxDistance);
+		assertEquals(10, cfg.entityLightCacheTtlTicks);
+		assertEquals(12.0, cfg.distantEntityLodDistance);
 		assertEquals(500, cfg.hudCacheUpdateIntervalMs);
 		assertEquals(0, cfg.maxIdenticalSoundsPerTick);
 		assertEquals(0.0f, cfg.lightmapEpsilon);

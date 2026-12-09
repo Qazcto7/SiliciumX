@@ -60,6 +60,10 @@ public final class ModCompatibility {
 		register(map, "threadtweak", "ThreadTweak", "Background worker thread pool & priority scheduling");
 		register(map, "lazydfu", "LazyDFU", "Deferred DataFixerUpper rule compilation at startup");
 		register(map, "fastload", "Fastload", "Startup and world-loading optimizations");
+		register(map, "ksyxis", "Ksyxis", "Faster world loading by skipping spawn chunk preloading (complementary)");
+		register(map, "debugify", "Debugify", "Vanilla bug fixes (complementary)");
+		register(map, "lambdynlights", "LambDynamicLights", "Dynamic entity & item lighting");
+		register(map, "dynamiclights", "Dynamic Lights", "Dynamic entity & item lighting");
 		KNOWN_ECOSYSTEM_MODS = Collections.unmodifiableMap(map);
 	}
 

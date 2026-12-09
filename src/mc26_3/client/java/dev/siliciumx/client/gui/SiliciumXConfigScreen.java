@@ -316,6 +316,31 @@ public final class SiliciumXConfigScreen extends Screen {
 			val -> this.draft.simplifyDistantItemStacks = val
 		);
 
+		this.optionList.addSliderRow(
+			"Entity Light Cache TTL",
+			"Game ticks (0 = off, 2 = 100 ms) to reuse packed light for entities staying in the same block.",
+			0.0, 10.0, 1.0,
+			this.draft.entityLightCacheTtlTicks,
+			v -> v <= 0.5 ? "Off" : String.format(Locale.ROOT, "%d ticks", (int) Math.round(v)),
+			v -> this.draft.entityLightCacheTtlTicks = (int) Math.round(v)
+		);
+
+		this.optionList.addSliderRow(
+			"Distant Mob Item LOD Distance",
+			"Distance (blocks) beyond which worn/held item model extraction is skipped for non-player mobs.",
+			12.0, 128.0, 4.0,
+			this.draft.distantEntityLodDistance,
+			v -> String.format(Locale.ROOT, "%.0f blocks", v),
+			v -> this.draft.distantEntityLodDistance = v
+		);
+
+		this.optionList.addToggleRow(
+			"Skip Menu Background Blur",
+			"Skips multi-pass fullscreen Gaussian menu blur while preserving crisp translucent backdrops.",
+			this.draft.skipMenuBackgroundBlur,
+			val -> this.draft.skipMenuBackgroundBlur = val
+		);
+
 		this.optionList.addToggleRow(
 			"Cull Weather Behind Camera",
 			"Skips rain/snow columns strictly behind the camera plane with a conservative margin.",

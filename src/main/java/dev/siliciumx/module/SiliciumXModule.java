@@ -82,6 +82,14 @@ public enum SiliciumXModule {
 		null,
 		"Deduplicates immutable BlockStateBase$Cache objects and per-face occlusion shape arrays across block states"
 	),
+	MEMORY_STATE_NEIGHBOR_DEDUP(
+		"memory.state_neighbor_dedup",
+		Category.MEMORY,
+		Environment.COMMON,
+		List.of("ferritecore"),
+		null,
+		"Deduplicates StateHolder property key arrays and neighbor lookup rows across BlockStates and FluidStates"
+	),
 	MEMORY_NBT_KEY_DEDUP(
 		"memory.nbt_key_dedup",
 		Category.MEMORY,
@@ -161,6 +169,30 @@ public enum SiliciumXModule {
 		List.of("moreculling", "iris", "oculus"),
 		null,
 		"Strips sub-pixel enchant glint on distant dropped items and item frames, simplifies distant item clusters, and culls far non-map item frame models"
+	),
+	GPU_ENTITY_LIGHT_CACHE(
+		"gpu.entity_light_cache",
+		Category.GPU,
+		Environment.CLIENT,
+		List.of("iris", "oculus", "lambdynlights", "dynamiclights"),
+		null,
+		"Caches per-entity packed light lookups for stationary/same-block entities with short TTL, eliminating per-frame BlockPos allocs and light queries"
+	),
+	GPU_DISTANT_ENTITY_ANIMATION_LOD(
+		"gpu.distant_entity_animation_lod",
+		Category.GPU,
+		Environment.CLIENT,
+		List.of("iris", "oculus"),
+		null,
+		"Skips distant non-player mob worn/held item model extraction beyond configurable LOD distance while keeping players untouched"
+	),
+	GPU_MENU_BLUR_OPT(
+		"gpu.menu_blur_opt",
+		Category.GPU,
+		Environment.CLIENT,
+		List.of("iris", "oculus", "exordium"),
+		null,
+		"Skips expensive fullscreen multi-pass Gaussian menu background blur passes while preserving crisp translucent screen backdrops"
 	),
 	GPU_WEATHER_CULLING(
 		"gpu.weather_culling",

@@ -39,6 +39,7 @@ public final class SiliciumXMixinPlugin implements IMixinConfigPlugin {
 		// Common Memory modules
 		Map.entry("dev.siliciumx.mixin.memory.BlockStateCacheAccessor", SiliciumXModule.MEMORY_BLOCKSTATE_CACHE_DEDUP),
 		Map.entry("dev.siliciumx.mixin.memory.BlockStateBaseCacheMixin", SiliciumXModule.MEMORY_BLOCKSTATE_CACHE_DEDUP),
+		Map.entry("dev.siliciumx.mixin.memory.StateHolderNeighborDedupMixin", SiliciumXModule.MEMORY_STATE_NEIGHBOR_DEDUP),
 		Map.entry("dev.siliciumx.mixin.memory.CompoundTagKeyDedupMixin", SiliciumXModule.MEMORY_NBT_KEY_DEDUP),
 		Map.entry("dev.siliciumx.mixin.memory.StringTagDedupMixin", SiliciumXModule.MEMORY_NBT_STRING_DEDUP),
 
@@ -63,6 +64,10 @@ public final class SiliciumXMixinPlugin implements IMixinConfigPlugin {
 		Map.entry("dev.siliciumx.client.mixin.cull.ItemStackRenderStateMixin", SiliciumXModule.GPU_ITEM_GLINT_AND_LOD_CULLING),
 		Map.entry("dev.siliciumx.client.mixin.cull.ItemEntityOptMixin", SiliciumXModule.GPU_ITEM_GLINT_AND_LOD_CULLING),
 		Map.entry("dev.siliciumx.client.mixin.cull.ItemFrameOptMixin", SiliciumXModule.GPU_ITEM_GLINT_AND_LOD_CULLING),
+		Map.entry("dev.siliciumx.client.mixin.cull.EntityLightCacheMixin", SiliciumXModule.GPU_ENTITY_LIGHT_CACHE),
+		Map.entry("dev.siliciumx.client.mixin.cull.LivingEntityLodMixin", SiliciumXModule.GPU_DISTANT_ENTITY_ANIMATION_LOD),
+		Map.entry("dev.siliciumx.client.mixin.cull.ArmedEntityLodMixin", SiliciumXModule.GPU_DISTANT_ENTITY_ANIMATION_LOD),
+		Map.entry("dev.siliciumx.client.mixin.render.MenuBlurOptMixin", SiliciumXModule.GPU_MENU_BLUR_OPT),
 		Map.entry("dev.siliciumx.client.mixin.render.WeatherEffectRendererMixin", SiliciumXModule.GPU_WEATHER_CULLING),
 		Map.entry("dev.siliciumx.client.mixin.hud.DebugScreenOverlayMixin", SiliciumXModule.GPU_HUD_DEBUG_CACHE),
 		Map.entry("dev.siliciumx.client.mixin.hud.ScoreboardChangeTrackerMixin", SiliciumXModule.GPU_HUD_SCOREBOARD_TAB_CACHE),

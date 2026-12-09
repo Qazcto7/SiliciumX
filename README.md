@@ -1,8 +1,8 @@
-# SiliciumX — Universal Performance Mod for Minecraft (Fabric 26.3)
+# SiliciumX — Universal Performance Mod for Minecraft (Fabric 26.3 & 26.4)
 
-**SiliciumX** is a universal, **Vanilla-faithful**, drop-in performance mod for **Minecraft 26.3 (Fabric)** that targets **CPU, GPU, and memory bottlenecks** together while remaining **100% Sodium-friendly** and automatically avoiding conflicts with companion optimization mods.
+**SiliciumX** is a universal, **Vanilla-faithful**, drop-in performance mod for **Minecraft 26.3 & 26.4 (Fabric)** that targets **CPU, GPU, and memory bottlenecks** together while remaining **100% Sodium-friendly** (including Sodium `0.9.4`) and automatically avoiding conflicts with companion optimization mods.
 
-- **Minecraft:** `26.3`
+- **Minecraft:** `26.3` (`siliciumx-1.2.0+mc26.3.jar`) & `26.4` (`siliciumx-1.2.0+mc26.4.jar`)
 - **Fabric Loader:** `>= 0.19.5`
 - **Java:** `>= 25`
 - **Mandatory Dependencies:** None (does not require Fabric API at runtime; works out of the box on Client, Singleplayer, and Dedicated Servers).
@@ -19,7 +19,7 @@
 
 ---
 
-## Module Architecture (31 Modules)
+## Module Architecture (35 Modules)
 
 ### 1. CPU, Worldgen, Startup & Audio Optimizations (Logic, Tick, Noise, Threads & Sound)
 
@@ -44,6 +44,7 @@
 | Module ID | Target | Description | Auto-Yields To |
 | :--- | :--- | :--- | :--- |
 | `memory.blockstate_cache_dedup` | `BlockStateBase.initCache` | Deduplicates immutable `BlockStateBase$Cache` instances and per-face `VoxelShape[6]` occlusion arrays shared across tens of thousands of `BlockState`s. | `ferritecore` |
+| `memory.state_neighbor_dedup` | `StateHolder` | Deduplicates `Property<?>[]` key arrays and `neighbors[i]` state-transition row arrays across all `BlockState` and `FluidState` instances (zero runtime overhead). | `ferritecore` |
 | `memory.nbt_key_dedup` | `CompoundTag$1.readString` | Canonicalizes repeated NBT compound key strings (`id`, `Name`, `Palette`, `Slot`, etc.) using a lock-free, fixed-size 4096-slot bounded interner (zero leaks, zero `String.intern()` overhead). | None (complementary) |
 | `memory.nbt_string_dedup` | `StringTag.valueOf` | Canonicalizes short immutable `StringTag` instances (`<= 64` chars) in a lock-free 4096-slot bounded pool, eliminating duplicate NBT string tags across chunk palettes, entities, items, and packets. | None (complementary) |
 
@@ -59,6 +60,9 @@
 | `gpu.sign_and_shadow_culling` | `AbstractSignRenderer`, `EntityRenderer` | Eliminates blank, back-facing, and distant sign text passes, caps entity blob shadow extraction distance, and reuses chunk lookups across each entity's shadow footprint. | `moreculling`, `betterblockentities` |
 | `gpu.nametag_and_layer_culling` | `EntityRenderer`, `CapeLayer`, `ItemInHandLayer`, `HumanoidArmorLayer` | Distance-culls overhead entity nametags (always keeping the crosshair target) and skips distant capes, held items, and non-player mob armor layers while preserving player armor for PvP clarity. | `moreculling`, `iris`, `oculus` |
 | `gpu.item_glint_and_lod_culling` | `ItemEntityRenderer`, `ItemFrameRenderer`, `ItemStackRenderState` | Strips sub-pixel enchantment glint on distant dropped items and non-map item frames, simplifies stacked distant item clusters, and skips tiny interior item models on far non-map frames (maps are never culled). | `moreculling`, `iris`, `oculus` |
+| `gpu.entity_light_cache` | `EntityRenderer.getPackedLightCoords` | Caches packed entity light values per entity and block cell for a short configurable TTL (default 2 ticks), eliminating per-frame `Vec3`/`BlockPos` allocations and redundant light lookups. | `iris`, `oculus`, `lambdynlights`, `dynamiclights` |
+| `gpu.distant_entity_animation_lod` | `LivingEntityRenderer`, `ArmedEntityRenderState` | Skips worn-head and held-item model extraction for distant non-player mobs beyond `distantEntityLodDistance` (players are never affected). | `iris`, `oculus` |
+| `gpu.menu_blur_opt` | `Screen.extractBlurredBackground` | Skips expensive fullscreen multi-pass Gaussian blur shaders while menus/inventories are open, preserving crisp Vanilla translucent backdrops. | `iris`, `oculus`, `exordium` |
 | `gpu.weather_culling` | `WeatherEffectRenderer` | Caches rain/snow column height, 3D biome precipitation, and skylight queries with staggered TTL and skips weather columns strictly behind the camera plane. | `iris`, `oculus` |
 | `gpu.hud_debug_cache` | `DebugScreenOverlay` | Throttles F3 debug overlay text rebuilding to 20 Hz (50 ms) while keeping F3 performance charts at full framerate, cutting F3 String/List GC churn by 10x–20x. Optionally displays a single-line `[SiliciumX]` summary when full F3 is open. | `badoptimizations`, `exordium` |
 | `gpu.hud_scoreboard_tab_cache` | `Hud`, `PlayerTabOverlay`, `Scoreboard` | Caches multiplayer sidebar scoreboard layouts (with instant invalidation on any scoreboard/team mutation) and player Tab-list sorting/display names to eliminate per-frame Stream and `Component.copy()` churn. | `exordium`, `badoptimizations` |
@@ -105,11 +109,11 @@ Module mode changes apply on next restart; all `tuning` parameters reload live v
 
 ```bash
 # Requires JDK 25+
-./gradlew build
+# Build & audit for Minecraft 26.3 (default)
+./gradlew build runAuditClient
+# Output: build/libs/siliciumx-1.2.0+mc26.3.jar
 
-# Strict Mixin bytecode audit across all common + client mixins
-./gradlew runAuditClient
-
-# Output JAR
-# build/libs/siliciumx-1.1.0+mc26.3.jar
+# Build & audit for Minecraft 26.4
+./gradlew -PmcVersion=26.4 build runAuditClient
+# Output: build/libs/siliciumx-1.2.0+mc26.4.jar
 ```
