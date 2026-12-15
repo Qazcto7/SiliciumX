@@ -42,6 +42,9 @@ public final class SiliciumXMixinPlugin implements IMixinConfigPlugin {
 		Map.entry("dev.siliciumx.mixin.memory.StateHolderNeighborDedupMixin", SiliciumXModule.MEMORY_STATE_NEIGHBOR_DEDUP),
 		Map.entry("dev.siliciumx.mixin.memory.CompoundTagKeyDedupMixin", SiliciumXModule.MEMORY_NBT_KEY_DEDUP),
 		Map.entry("dev.siliciumx.mixin.memory.StringTagDedupMixin", SiliciumXModule.MEMORY_NBT_STRING_DEDUP),
+		Map.entry("dev.siliciumx.mixin.memory.BiomeTemperatureCacheMixin", SiliciumXModule.MEMORY_BIOME_TEMP_CACHE_FIX),
+		Map.entry("dev.siliciumx.mixin.memory.EntityRemovalLeakFixMixin", SiliciumXModule.MEMORY_ENTITY_REMOVAL_LEAK_FIX),
+		Map.entry("dev.siliciumx.mixin.memory.IngredientDedupMixin", SiliciumXModule.MEMORY_INGREDIENT_DEDUP),
 
 		// Client GPU, Render & Audio modules (Sodium-friendly)
 		// Note: ClientFrameMetricsMixin is always active so SiliciumXClientState.advanceFrame()
@@ -75,7 +78,9 @@ public final class SiliciumXMixinPlugin implements IMixinConfigPlugin {
 		Map.entry("dev.siliciumx.client.mixin.hud.PlayerTabOverlayCacheMixin", SiliciumXModule.GPU_HUD_SCOREBOARD_TAB_CACHE),
 		Map.entry("dev.siliciumx.client.mixin.hud.StringSplitterWidthCacheMixin", SiliciumXModule.GPU_TEXT_WIDTH_CACHE),
 		Map.entry("dev.siliciumx.client.mixin.hud.RichTextWidthCacheMixin", SiliciumXModule.GPU_RICH_TEXT_WIDTH_CACHE),
-		Map.entry("dev.siliciumx.client.mixin.sound.SoundEngineOptMixin", SiliciumXModule.CLIENT_SOUND_ENGINE_OPT)
+		Map.entry("dev.siliciumx.client.mixin.sound.SoundEngineOptMixin", SiliciumXModule.CLIENT_SOUND_ENGINE_OPT),
+		Map.entry("dev.siliciumx.client.mixin.memory.ClientWorldExitLeakFixMixin", SiliciumXModule.MEMORY_WORLD_EXIT_LEAK_FIX),
+		Map.entry("dev.siliciumx.client.mixin.memory.QuickPlayLogRaceFixMixin", SiliciumXModule.MEMORY_QUICKPLAY_RACE_FIX)
 	);
 
 	private ModCompatibility compatibility;

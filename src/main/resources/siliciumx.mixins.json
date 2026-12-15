@@ -24,7 +24,10 @@
 		"memory.BlockStateBaseCacheMixin",
 		"memory.StateHolderNeighborDedupMixin",
 		"memory.CompoundTagKeyDedupMixin",
-		"memory.StringTagDedupMixin"
+		"memory.StringTagDedupMixin",
+		"memory.BiomeTemperatureCacheMixin",
+		"memory.EntityRemovalLeakFixMixin",
+		"memory.IngredientDedupMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -37,6 +37,8 @@
 		"hud.StringSplitterWidthCacheMixin",
 		"hud.RichTextWidthCacheMixin",
 		"hud.FontManagerReloadMixin",
+		"memory.ClientWorldExitLeakFixMixin",
+		"memory.QuickPlayLogRaceFixMixin",
 		"sound.SoundEngineOptMixin"
 	],
 	"injectors": {

@@ -64,6 +64,15 @@ public final class ModCompatibility {
 		register(map, "debugify", "Debugify", "Vanilla bug fixes (complementary)");
 		register(map, "lambdynlights", "LambDynamicLights", "Dynamic entity & item lighting");
 		register(map, "dynamiclights", "Dynamic Lights", "Dynamic entity & item lighting");
+		register(map, "memoryleakfix", "MemoryLeakFix", "Vanilla & mod memory leak fixes");
+		register(map, "alltheleaks", "AllTheLeaks", "Vanilla & modpack memory leak fixes");
+		register(map, "fastquit", "FastQuit", "Background world-saving on disconnect (complementary)");
+		register(map, "sodium-extra", "Sodium Extra", "Extra Sodium visual toggles (complementary)");
+		register(map, "reeses-sodium-options", "Reese's Sodium Options", "Sodium video settings UI (complementary)");
+		register(map, "entity_model_features", "Entity Model Features (EMF)", "Custom entity model support (complementary)");
+		register(map, "entity_texture_features", "Entity Texture Features (ETF)", "Custom entity texture support (complementary)");
+		register(map, "chunky", "Chunky", "World chunk pre-generation utility (complementary)");
+		register(map, "packetfixer", "Packet Fixer", "Network packet size & overflow fixes (complementary)");
 		KNOWN_ECOSYSTEM_MODS = Collections.unmodifiableMap(map);
 	}
 

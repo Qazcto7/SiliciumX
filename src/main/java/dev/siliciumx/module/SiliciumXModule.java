@@ -106,6 +106,46 @@ public enum SiliciumXModule {
 		null,
 		"Lock-free bounded canonical pool for short immutable NBT StringTag instances (block palettes, IDs, properties)"
 	),
+	MEMORY_BIOME_TEMP_CACHE_FIX(
+		"memory.biome_temp_cache_fix",
+		Category.MEMORY,
+		Environment.COMMON,
+		List.of("lithium", "memoryleakfix", "alltheleaks", "modernfix"),
+		"mixin.world.temperature_cache",
+		"Replaces per-Biome ThreadLocal hash maps with a single epoch-cleared per-thread primitive cache to eliminate world-reload leaks"
+	),
+	MEMORY_WORLD_EXIT_LEAK_FIX(
+		"memory.world_exit_leak_fix",
+		Category.MEMORY,
+		Environment.CLIENT,
+		List.of("memoryleakfix", "alltheleaks"),
+		null,
+		"Clears retained crosshairPickEntity and hitResult references on world exit so disconnected ClientLevels and chunks GC immediately"
+	),
+	MEMORY_ENTITY_REMOVAL_LEAK_FIX(
+		"memory.entity_removal_leak_fix",
+		Category.MEMORY,
+		Environment.COMMON,
+		List.of("memoryleakfix", "alltheleaks"),
+		null,
+		"Clears Brain memories and combat/target entity references on permanent entity removal (KILLED/DISCARDED) without touching chunk unloads"
+	),
+	MEMORY_INGREDIENT_DEDUP(
+		"memory.ingredient_dedup",
+		Category.MEMORY,
+		Environment.COMMON,
+		List.of("alltheleaks", "modernfix", "ferritecore"),
+		null,
+		"Lock-free bounded canonical pool for immutable recipe Ingredient instances, reducing recipe RAM and reload GC spikes"
+	),
+	MEMORY_QUICKPLAY_RACE_FIX(
+		"memory.quickplay_race_fix",
+		Category.MEMORY,
+		Environment.CLIENT,
+		List.of(),
+		null,
+		"Captures GameType on the Render thread before QuickPlayLog schedules IO writes, preventing async NullPointerException crashes on fast disconnect or resource reload"
+	),
 	GPU_LIGHTMAP_CACHE(
 		"gpu.lightmap_cache",
 		Category.GPU,

@@ -69,6 +69,10 @@ class ConfigAndCompatibilityTest {
 		assertEquals("modernfix", compat.resolution(SiliciumXModule.CPU_THREAD_POOL_TUNING).yieldedToMod());
 		assertFalse(compat.isModuleActive(SiliciumXModule.STARTUP_LAZY_DATAFIXER));
 		assertEquals("modernfix", compat.resolution(SiliciumXModule.STARTUP_LAZY_DATAFIXER).yieldedToMod());
+		assertFalse(compat.isModuleActive(SiliciumXModule.MEMORY_BIOME_TEMP_CACHE_FIX));
+		assertEquals("lithium", compat.resolution(SiliciumXModule.MEMORY_BIOME_TEMP_CACHE_FIX).yieldedToMod());
+		assertFalse(compat.isModuleActive(SiliciumXModule.MEMORY_INGREDIENT_DEDUP));
+		assertEquals("modernfix", compat.resolution(SiliciumXModule.MEMORY_INGREDIENT_DEDUP).yieldedToMod());
 
 		// Method-level verified non-overlapping & white-space modules stay ACTIVE!
 		assertTrue(compat.isModuleActive(SiliciumXModule.CPU_FAST_BIOME_VORONOI));
@@ -78,6 +82,9 @@ class ConfigAndCompatibilityTest {
 		assertTrue(compat.isModuleActive(SiliciumXModule.CPU_ATTRIBUTE_FAST_CALC));
 		assertTrue(compat.isModuleActive(SiliciumXModule.MEMORY_NBT_KEY_DEDUP));
 		assertTrue(compat.isModuleActive(SiliciumXModule.MEMORY_NBT_STRING_DEDUP));
+		assertTrue(compat.isModuleActive(SiliciumXModule.MEMORY_WORLD_EXIT_LEAK_FIX));
+		assertTrue(compat.isModuleActive(SiliciumXModule.MEMORY_ENTITY_REMOVAL_LEAK_FIX));
+		assertTrue(compat.isModuleActive(SiliciumXModule.MEMORY_QUICKPLAY_RACE_FIX));
 		assertTrue(compat.isModuleActive(SiliciumXModule.GPU_LIGHTMAP_CACHE));
 		assertTrue(compat.isModuleActive(SiliciumXModule.GPU_PARTICLE_CULLING));
 		assertTrue(compat.isModuleActive(SiliciumXModule.CLIENT_PARTICLE_SPAWN_PHYSICS));
@@ -96,7 +103,7 @@ class ConfigAndCompatibilityTest {
 		assertTrue(compat.isModuleActive(SiliciumXModule.CLIENT_SOUND_ENGINE_OPT));
 		assertTrue(compat.isModuleActive(SiliciumXModule.CLIENT_ASYNC_OCCLUSION_WORKER));
 		assertTrue(compat.isModuleActive(SiliciumXModule.DIAGNOSTICS_TELEMETRY));
-		assertEquals(25, compat.countActive());
+		assertEquals(28, compat.countActive());
 
 		// Sound engine optimization cleanly yields to Sound Physics Remastered
 		ModCompatibility soundCompat = new ModCompatibility(config, "sound_physics_remastered"::equals);
@@ -128,6 +135,18 @@ class ConfigAndCompatibilityTest {
 		ModCompatibility dynLightCompat = new ModCompatibility(config, "lambdynlights"::equals);
 		assertFalse(dynLightCompat.isModuleActive(SiliciumXModule.GPU_ENTITY_LIGHT_CACHE));
 		assertEquals("lambdynlights", dynLightCompat.resolution(SiliciumXModule.GPU_ENTITY_LIGHT_CACHE).yieldedToMod());
+
+		ModCompatibility leakFixCompat = new ModCompatibility(config, "memoryleakfix"::equals);
+		assertFalse(leakFixCompat.isModuleActive(SiliciumXModule.MEMORY_BIOME_TEMP_CACHE_FIX));
+		assertFalse(leakFixCompat.isModuleActive(SiliciumXModule.MEMORY_WORLD_EXIT_LEAK_FIX));
+		assertFalse(leakFixCompat.isModuleActive(SiliciumXModule.MEMORY_ENTITY_REMOVAL_LEAK_FIX));
+		assertTrue(leakFixCompat.isModuleActive(SiliciumXModule.MEMORY_INGREDIENT_DEDUP));
+
+		ModCompatibility allLeaksCompat = new ModCompatibility(config, "alltheleaks"::equals);
+		assertFalse(allLeaksCompat.isModuleActive(SiliciumXModule.MEMORY_BIOME_TEMP_CACHE_FIX));
+		assertFalse(allLeaksCompat.isModuleActive(SiliciumXModule.MEMORY_WORLD_EXIT_LEAK_FIX));
+		assertFalse(allLeaksCompat.isModuleActive(SiliciumXModule.MEMORY_ENTITY_REMOVAL_LEAK_FIX));
+		assertFalse(allLeaksCompat.isModuleActive(SiliciumXModule.MEMORY_INGREDIENT_DEDUP));
 
 		ModCompatibility irisCompat = new ModCompatibility(config, "iris"::equals);
 		assertFalse(irisCompat.isModuleActive(SiliciumXModule.GPU_WEATHER_CULLING));

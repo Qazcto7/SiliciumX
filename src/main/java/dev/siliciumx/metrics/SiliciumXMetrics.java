@@ -229,6 +229,8 @@ public final class SiliciumXMetrics {
 		STATE_NEIGHBOR_ARRAYS_DEDUPED("State neighbor arrays deduped"),
 		NBT_KEYS_DEDUPED("NBT key strings deduped"),
 		NBT_STRINGS_DEDUPED("NBT StringTags deduped"),
+		INGREDIENTS_DEDUPED("Recipe Ingredients deduped"),
+		MEMORY_LEAKS_PREVENTED("Memory leaks / stale refs cleared"),
 		LIGHTMAP_PASSES_SKIPPED("GPU lightmap passes skipped"),
 		PARTICLES_CULLED("Particles culled"),
 		PARTICLE_SPAWNS_SKIPPED("Particle spawns skipped"),

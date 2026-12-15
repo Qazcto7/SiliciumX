@@ -2,7 +2,7 @@
 
 **SiliciumX** is a universal, **Vanilla-faithful**, drop-in performance mod for **Minecraft 26.3 & 26.4 (Fabric)** that targets **CPU, GPU, and memory bottlenecks** together while remaining **100% Sodium-friendly** (including Sodium `0.9.4`) and automatically avoiding conflicts with companion optimization mods.
 
-- **Minecraft:** `26.3` (`siliciumx-1.2.0+mc26.3.jar`) & `26.4` (`siliciumx-1.2.0+mc26.4.jar`)
+- **Minecraft:** `26.3` (`siliciumx-1.3.0+mc26.3.jar`) & `26.4` (`siliciumx-1.3.0+mc26.4.jar`)
 - **Fabric Loader:** `>= 0.19.5`
 - **Java:** `>= 25`
 - **Mandatory Dependencies:** None (does not require Fabric API at runtime; works out of the box on Client, Singleplayer, and Dedicated Servers).
@@ -19,7 +19,7 @@
 
 ---
 
-## Module Architecture (35 Modules)
+## Module Architecture (40 Modules)
 
 ### 1. CPU, Worldgen, Startup & Audio Optimizations (Logic, Tick, Noise, Threads & Sound)
 
@@ -47,6 +47,11 @@
 | `memory.state_neighbor_dedup` | `StateHolder` | Deduplicates `Property<?>[]` key arrays and `neighbors[i]` state-transition row arrays across all `BlockState` and `FluidState` instances (zero runtime overhead). | `ferritecore` |
 | `memory.nbt_key_dedup` | `CompoundTag$1.readString` | Canonicalizes repeated NBT compound key strings (`id`, `Name`, `Palette`, `Slot`, etc.) using a lock-free, fixed-size 4096-slot bounded interner (zero leaks, zero `String.intern()` overhead). | None (complementary) |
 | `memory.nbt_string_dedup` | `StringTag.valueOf` | Canonicalizes short immutable `StringTag` instances (`<= 64` chars) in a lock-free 4096-slot bounded pool, eliminating duplicate NBT string tags across chunk palettes, entities, items, and packets. | None (complementary) |
+| `memory.biome_temp_cache_fix` | `Biome.getTemperature` | Replaces per-`Biome` `ThreadLocal<Long2FloatLinkedOpenHashMap>` caches with a single epoch-cleared per-thread primitive cache, eliminating world-reload ThreadLocal leaks. | `lithium` (`mixin.world.temperature_cache`), `memoryleakfix`, `alltheleaks`, `modernfix` |
+| `memory.world_exit_leak_fix` | `Minecraft.clearClientLevel` | Clears stale `crosshairPickEntity` and `hitResult` entity references on world disconnect so old `ClientLevel` and chunk graphs GC immediately. | `memoryleakfix`, `alltheleaks` |
+| `memory.entity_removal_leak_fix` | `LivingEntity.remove` | Clears `Brain` memories and combat/target references on permanent entity removal (`KILLED`/`DISCARDED`), preserving chunk unloads 100% intact. | `memoryleakfix`, `alltheleaks` |
+| `memory.ingredient_dedup` | `Ingredient.of` | Lock-free 2048-slot canonical pool for immutable recipe `Ingredient` instances, cutting recipe RAM and datapack reload GC spikes. | `alltheleaks`, `modernfix`, `ferritecore` |
+| `memory.quickplay_race_fix` | `QuickPlayLog.log` | Captures immutable `GameType` on the Render thread before scheduling async IO writes, eliminating Vanilla `IO-Worker` `NullPointerException` crashes on fast disconnect or resource reload. | None (complementary) |
 
 ### 3. GPU & Render Optimizations (Sodium-Friendly)
 
@@ -111,9 +116,9 @@ Module mode changes apply on next restart; all `tuning` parameters reload live v
 # Requires JDK 25+
 # Build & audit for Minecraft 26.3 (default)
 ./gradlew build runAuditClient
-# Output: build/libs/siliciumx-1.2.0+mc26.3.jar
+# Output: build/libs/siliciumx-1.3.0+mc26.3.jar
 
 # Build & audit for Minecraft 26.4
 ./gradlew -PmcVersion=26.4 build runAuditClient
-# Output: build/libs/siliciumx-1.2.0+mc26.4.jar
+# Output: build/libs/siliciumx-1.3.0+mc26.4.jar
 ```
